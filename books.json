@@ -1,0 +1,17 @@
+{
+    "101": {
+        "name": "Python Programming",
+        "author": "John Smith",
+        "status": "Available"
+    },
+    "102": {
+        "name": "Data Structures",
+        "author": "Robert",
+        "status": "Available"
+    },
+    "103": {
+        "name": "Java Programming",
+        "author": "Herbert Schildt",
+        "status": "Available"
+    }
+}
