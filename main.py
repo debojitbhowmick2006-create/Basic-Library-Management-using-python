@@ -56,6 +56,16 @@ def searchBook(id):
         print("Book doesn't exist")
         return
 
+def returnBooks(id):
+    if id in books:
+        if books[id]["status"] == "Issued":
+            books[id]["status"] = "Available"
+            print("Book returned")
+        else:
+            print("Book is already returned")
+    else:
+        print("Book doesn't exist")
+
 def search_issued():
     flag = False
     for x in books:
@@ -74,15 +84,6 @@ def search_available():
     if not flag:
         print("All books are issued")
 
-def returnBooks(id):
-    if id in books:
-        if books[id]["status"] == "Issued":
-            books[id]["status"] = "Available"
-            print("Book returned")
-        else:
-            print("Book is already returned")
-    else:
-        print("Book doesn't exist")
 
 if __name__ == "__main__":
     while True:
