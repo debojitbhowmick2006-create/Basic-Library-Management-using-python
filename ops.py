@@ -4,7 +4,6 @@ import os
 if os.path.exists("books.json"):
     with open("books.json", "r") as f:
         books = json.load(f)
-        books = {int(k): v for k, v in books.items()}
 else:
     books = {}
 

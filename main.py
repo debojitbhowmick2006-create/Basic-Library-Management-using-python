@@ -74,16 +74,25 @@ def search_available():
     if not flag:
         print("All books are issued")
 
+def returnBooks(id):
+    if id in books:
+        if books[id]["status"] == "Issued":
+            books[id]["status"] = "Available"
+            print("Book returned")
+        else:
+            print("Book is already returned")
+    else:
+        print("Book doesn't exist")
 
 if __name__ == "__main__":
     while True:
-        print("\n1 for adding books\n2 for issuing books\n3 for updating books\n4 for deleting books\n5 for searching books\n6 for search Issued\n7 for search Available\n8 for exit\n")
+        print("\n1 for adding books\n2 for issuing books\n3 for updating books\n4 for deleting books\n5 for searching books\n6 for returning books\n7 for search Issued\n8 for search Available\n9 for exit\n")
         choice = int(input("Enter your choice: "))
-        if choice == 8:
+        if choice == 9:
             print("Turning off")
             break
-        if choice in [1,2,3,4,5]:
-            id = int(input("Enter book id: "))
+        if choice in [1,2,3,4,5,6]:
+            id = input("Enter book id: ")
             if choice == 1:
                 add(id)
             elif choice == 2:
@@ -92,10 +101,12 @@ if __name__ == "__main__":
                 updateBook(id)
             elif choice == 4:
                 delBook(id)
-            else:
+            elif choice == 5:
                 searchBook(id)
-        elif choice in [6,7]:
-            if choice == 6:
+            else:
+                returnBooks(id)
+        elif choice in [7,8]:
+            if choice == 7:
                 search_issued()
             else:
                 search_available()
